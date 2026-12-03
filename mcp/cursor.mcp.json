@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "subtext": {
-      "url": "https://youtubevideototranscript.com/mcp",
+      "url": "https://subtextapi.com/mcp",
       "headers": {
         "Authorization": "Bearer ${env:SUBTEXT_API_KEY}"
       }

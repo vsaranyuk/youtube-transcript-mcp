@@ -4,9 +4,9 @@
   "description": "Remote YouTube Transcript MCP server (Streamable HTTP + OAuth 2.1) and Agent Skill powered by Subtext.",
   "author": {
     "name": "Subtext",
-    "url": "https://youtubevideototranscript.com"
+    "url": "https://subtextapi.com"
   },
-  "homepage": "https://youtubevideototranscript.com/api",
+  "homepage": "https://subtextapi.com/api",
   "repository": "https://github.com/vsaranyuk/youtube-transcript-mcp",
   "license": "MIT",
   "keywords": [
