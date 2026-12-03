@@ -1,6 +1,6 @@
 {
   "name": "youtube-transcript-mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Remote YouTube Transcript MCP server (Streamable HTTP + OAuth 2.1) and Agent Skill powered by Subtext.",
   "author": {
     "name": "Subtext",
