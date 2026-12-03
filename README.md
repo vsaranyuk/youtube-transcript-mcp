@@ -1,4 +1,4 @@
-<!-- mcp-name: com.youtubevideototranscript/youtube-transcript -->
+<!-- mcp-name: com.subtextapi/youtube-transcript -->
 
 # Subtext — Remote YouTube Transcript MCP Server & Agent Skill
 
@@ -9,7 +9,7 @@
 [![Website](https://img.shields.io/badge/Web_Tool-Free_No_Sign--Up-111111?style=for-the-badge)](https://subtextapi.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4CAF50?style=for-the-badge)](LICENSE)
 
-[![Subtext MCP connector](https://glama.ai/mcp/connectors/com.youtubevideototranscript/youtube-transcript/badges/score.svg)](https://glama.ai/mcp/connectors/com.youtubevideototranscript/youtube-transcript)
+[![Subtext MCP connector](https://glama.ai/mcp/connectors/com.subtextapi/youtube-transcript/badges/score.svg)](https://glama.ai/mcp/connectors/com.subtextapi/youtube-transcript)
 
 ---
 
@@ -125,8 +125,8 @@ Skill files: [`skills/youtube-transcript/SKILL.md`](skills/youtube-transcript/SK
 - **API & MCP Reference:** [subtextapi.com/api](https://subtextapi.com/api) · [Markdown (`/api.md`)](https://subtextapi.com/api.md)
 - **OpenAPI 3.1 Schema:** [subtextapi.com/api/openapi.json](https://subtextapi.com/api/openapi.json)
 - **`llms.txt`:** [subtextapi.com/llms.txt](https://subtextapi.com/llms.txt)
-- **Official MCP Registry:** `com.youtubevideototranscript/youtube-transcript` ([`server.json`](server.json))
-- **Glama Connector:** [glama.ai/mcp/connectors/com.youtubevideototranscript/youtube-transcript](https://glama.ai/mcp/connectors/com.youtubevideototranscript/youtube-transcript)
+- **Official MCP Registry:** `com.subtextapi/youtube-transcript` ([`server.json`](server.json))
+- **Glama Connector:** [glama.ai/mcp/connectors/com.subtextapi/youtube-transcript](https://glama.ai/mcp/connectors/com.subtextapi/youtube-transcript)
 
 ## License
 
