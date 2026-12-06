@@ -1,8 +1,8 @@
 <!-- mcp-name: com.subtextapi/youtube-transcript -->
 
-# Subtext — Remote YouTube Transcript MCP Server & Agent Skill
+# Subtext — Remote YouTube Transcript & Comments MCP Server & Agent Skill
 
-**Let your AI agent read any public YouTube video with captions — with one URL, OAuth 2.1, and zero local setup.**
+**Let your AI agent read public YouTube transcripts and viewer comments with replies — with one URL, OAuth 2.1, and zero local setup.**
 
 [![Install in Cursor](https://img.shields.io/badge/Cursor-Install_MCP-000000?style=for-the-badge&logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=subtext&config=eyJ1cmwiOiJodHRwczovL3N1YnRleHRhcGkuY29tL21jcCJ9)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22subtext%22%2C%22url%22%3A%22https%3A%2F%2Fsubtextapi.com%2Fmcp%22%7D)
@@ -115,13 +115,15 @@ Skill files: [`skills/youtube-transcript/SKILL.md`](skills/youtube-transcript/SK
 | Tool | Cost | Description |
 | --- | --- | --- |
 | `get_transcript` | 1 credit | Fetch captions for any public YouTube URL or 11-char video ID in `text`, `md`, `srt`, `vtt`, or `json` (optional `lang`, `translate`, `timestamps`). Failed calls cost 0 credits. |
+| `get_comments` | 1 credit / page | Fetch public viewer comments and reply threads as `md`, `json`, `csv`, or `text` (`top`/`newest` sort, cursor pagination, substring filter; 2 credits with `include_replies=true`, 0 on disabled/errors). |
 | `list_languages` | Free | List available caption tracks, machine-translation targets, and video metadata (`title`, `author`, `default_language`) as JSON. |
+| `get_account` | Free | Check remaining credit balance, rate limit, and key status for connected credentials. |
 
 ---
 
 ## Links & Machine-Readable Docs
 
-- **Free Web Reader (no sign-up):** [subtextapi.com](https://subtextapi.com)
+- **Free Web Tools (no sign-up):** [Transcript Generator](https://subtextapi.com) · [Comments Exporter](https://subtextapi.com/youtube-comments-exporter) · [Comment Finder](https://subtextapi.com/youtube-comment-finder)
 - **API & MCP Reference:** [subtextapi.com/api](https://subtextapi.com/api) · [Markdown (`/api.md`)](https://subtextapi.com/api.md)
 - **OpenAPI 3.1 Schema:** [subtextapi.com/api/openapi.json](https://subtextapi.com/api/openapi.json)
 - **`llms.txt`:** [subtextapi.com/llms.txt](https://subtextapi.com/llms.txt)
