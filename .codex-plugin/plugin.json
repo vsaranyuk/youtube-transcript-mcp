@@ -1,7 +1,7 @@
 {
   "name": "youtube-transcript-mcp",
   "version": "1.0.2",
-  "description": "Remote YouTube Transcript MCP server (Streamable HTTP + OAuth 2.1) and Agent Skill powered by Subtext.",
+  "description": "Remote YouTube Transcript & Comments MCP server (Streamable HTTP + OAuth 2.1) and Agent Skill powered by Subtext.",
   "author": {
     "name": "Subtext",
     "url": "https://subtextapi.com"
@@ -12,6 +12,7 @@
   "keywords": [
     "youtube",
     "transcript",
+    "comments",
     "captions",
     "subtitles",
     "mcp",
@@ -21,11 +22,13 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Subtext — YouTube Transcripts",
-    "shortDescription": "Read public YouTube transcripts in text, Markdown, SRT, WebVTT, or JSON without local setup or IP blocks.",
+    "displayName": "Subtext \u2014 YouTube Transcripts & Comments",
+    "shortDescription": "Read public YouTube transcripts and viewer comments with replies (TXT, MD, CSV, SRT, JSON) without local setup or IP blocks.",
     "longDescription": "Connect Claude, ChatGPT, Claude Code, Cursor, Codex, OpenClaw, or Hermes to public YouTube captions via Subtext's hosted Streamable HTTP MCP server (OAuth 2.1 or API key) or portable Agent Skill. Free starter credits (100 on web sign-up, 25 via agent email code, no credit card). Subtext is an independent tool not affiliated with YouTube or Google.",
     "developerName": "Subtext",
     "category": "Productivity",
-    "capabilities": ["Read"]
+    "capabilities": [
+      "Read"
+    ]
   }
 }

@@ -1,0 +1,30 @@
+{
+  "name": "youtube-transcript-mcp",
+  "version": "1.0.2",
+  "description": "Remote YouTube Transcript & Comments MCP server (Streamable HTTP + OAuth 2.1) and Agent Skill powered by Subtext.",
+  "author": {
+    "name": "Subtext",
+    "url": "https://subtextapi.com"
+  },
+  "homepage": "https://subtextapi.com/youtube-mcp-server",
+  "repository": "https://github.com/vsaranyuk/youtube-transcript-mcp",
+  "license": "MIT",
+  "keywords": [
+    "youtube",
+    "transcript",
+    "comments",
+    "captions",
+    "subtitles",
+    "mcp",
+    "streamable-http",
+    "oauth",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "subtext": {
+      "type": "http",
+      "url": "https://subtextapi.com/mcp"
+    }
+  }
+}
