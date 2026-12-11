@@ -12,7 +12,7 @@ Read this file when `$SUBTEXT_API_KEY` is unset and the anonymous trial (`GET ht
 
 Ask whether they already have a Subtext API key:
 
-- **If they have a key (or want 100 free web credits):** have them create/copy it at https://subtextapi.com/account and store it in their runtime secret store or `~/.config/subtext/key` (`chmod 600`) exported as `SUBTEXT_API_KEY` without pasting it into chat.
+- **If they have a key (or want 25 free web credits):** have them create/copy it at https://subtextapi.com/account and store it in their runtime secret store or `~/.config/subtext/key` (`chmod 600`) exported as `SUBTEXT_API_KEY` without pasting it into chat.
 - **If they want zero-browser sign-up (25 free credits, no credit card):** ask for their email address and run Step 2.
 
 ## Step 2: Create a free account by email code (25 free credits)

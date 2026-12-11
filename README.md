@@ -1,11 +1,12 @@
 <!-- mcp-name: com.subtextapi/youtube-transcript -->
 
-# Subtext — Remote YouTube Transcript & Comments MCP Server & Agent Skill
+# Subtext — Remote YouTube Transcript & Comments MCP Server + 5 Agent Skills
 
-**Let your AI agent read public YouTube transcripts and viewer comments with replies — with one URL, OAuth 2.1, and zero local setup.**
+**Let your AI agent read public YouTube transcripts and viewer comments with replies — over one hosted Streamable HTTP MCP URL (OAuth 2.1, zero local code execution) or 5 portable Agent Skills.**
 
 [![Install in Cursor](https://img.shields.io/badge/Cursor-Install_MCP-000000?style=for-the-badge&logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=subtext&config=eyJ1cmwiOiJodHRwczovL3N1YnRleHRhcGkuY29tL21jcCJ9)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22subtext%22%2C%22url%22%3A%22https%3A%2F%2Fsubtextapi.com%2Fmcp%22%7D)
+[![OpenClaw Guide](https://img.shields.io/badge/OpenClaw-5_Skills_Pack-222222?style=for-the-badge)](https://subtextapi.com/openclaw-youtube-transcript-skill)
 [![Website](https://img.shields.io/badge/Web_Tool-Free_No_Sign--Up-111111?style=for-the-badge)](https://subtextapi.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4CAF50?style=for-the-badge)](LICENSE)
 
@@ -15,31 +16,78 @@
 
 ## Why
 
-Without a transcript tool, every AI assistant hits the same wall:
+Without a transcript and comments tool, every AI assistant hits the same wall:
 
 ```text
 You:   Summarize the key claims in https://www.youtube.com/watch?v=arj7oStGLkU
-Agent: I can't watch YouTube videos directly. Please paste the transcript here.
+       and tell me what viewers disagreed with in the comments.
+Agent: I can't watch YouTube videos or read comments directly.
 ```
 
-With **Subtext** connected over remote MCP:
+With **Subtext** connected over remote MCP or the 5-skill pack:
 
 ```text
-You:   Summarize the key claims in https://www.youtube.com/watch?v=arj7oStGLkU
-Agent: -> get_transcript(video="arj7oStGLkU", format="text")
-       Inside the Mind of a Master Procrastinator (Tim Urban, TED):
-       [0:00] He contrasts the Rational Decision-Maker with the Instant Gratification Monkey...
+You:   Fact-check this video and mine the top comments for objections.
+Agent: -> get_transcript(video="arj7oStGLkU", format="text", timestamps=true)
+       -> get_comments(video="arj7oStGLkU", sort="top", limit=100, format="md")
+       Returns a timestamped claim audit + ranked viewer objections with verbatim quotes & likes.
 ```
 
 ### How Subtext compares
 
-| | Subtext Remote MCP | Local `yt-dlp` / scraper MCP | YouTube Data API |
+| | Subtext Remote MCP + 5 Skills | Local `yt-dlp` / scraper MCP | YouTube Data API |
 | --- | --- | --- | --- |
-| **Setup** | Paste 1 URL + OAuth 2.1 | Install Python/Node + binaries locally | Google Cloud project + OAuth app |
-| **Cloud / Datacenter IPs** | Works reliably (managed proxies + fallback) | Frequently hits `RequestBlocked` / `IpBlocked` | Doesn't serve third-party captions |
+| **Security & supply chain** | Hosted HTTP MCP (0 local code execution) or inspectable `bash` + `curl` scripts (no `jq`/npm/pip) | Runs third-party local packages (`npx`/`uvx`/`ffmpeg`) on your machine | Google Cloud project + OAuth app |
+| **Cloud / VPS IPs** | Works reliably from AWS, Vercel, Hetzner, Docker | Frequently hits `RequestBlocked` / `IpBlocked` / bot checks | Does not serve third-party captions |
+| **Context-window hygiene** | 4 lean MCP tools + `start`/`end` time slicing + `max_chars` cap | Bloated schemas or broken long-video pagination | N/A |
+| **Viewer comments & replies** | Built-in (`get_comments` + `youtube-comment-mining` skill) | Rarely included | Strict quota limits |
 | **Auto-dubbed videos** | Picks original audio track by default | Often returns wrong auto-dubbed track | N/A |
-| **Output formats** | `text`, `md`, `srt`, `vtt`, `json` | Varies | N/A |
-| **Web & Mobile AI apps** | Works in Claude.ai, ChatGPT, mobile, IDEs | Desktop stdio only | Custom code only |
+| **Zero-friction test** | Anonymous daily trial + 25 free starter credits (no card) + x402 USDC | Local install required | Quota setup required |
+
+---
+
+## Quick Start — 5 Agent Skills (`skills.sh`, OpenClaw, Claude Code, Codex, Cursor)
+
+Install the full 5-skill pack (works over remote MCP when connected, or falls back automatically to zero-dependency `bash` + `curl` scripts with anonymous daily trial and headless 6-digit email sign-up):
+
+```bash
+npx skills add vsaranyuk/youtube-transcript-mcp --all
+```
+
+Or paste one sentence into **OpenClaw**:
+
+```text
+Install the Subtext YouTube skill pack from https://github.com/vsaranyuk/youtube-transcript-mcp and use youtube-transcript, youtube-comment-mining, youtube-video-to-notes, youtube-repurpose, and youtube-fact-check.
+```
+
+### What's in the 5-skill pack
+
+| Skill | Job it does (JTBD) | Credits | Path |
+| --- | --- | --- | --- |
+| **`youtube-transcript`** | Base transport: raw captions (`text`, `md`, `srt`, `vtt`, `json`), free language pre-check, long-video slicing, 24h free `Idempotency-Key` retries, and zero-dependency `scripts/*.sh` helpers. | 1 (`languages` free) | [`skills/youtube-transcript/SKILL.md`](skills/youtube-transcript/SKILL.md) |
+| **`youtube-comment-mining`** | Voice-of-customer (VoC) mining over top comments and replies: pain points, buyer objections, switching triggers, feature requests, and verbatim copy bank with likes. | 1 (2 w/ replies) | [`skills/youtube-comment-mining/SKILL.md`](skills/youtube-comment-mining/SKILL.md) |
+| **`youtube-video-to-notes`** | Distills 1-3 hour podcasts, lectures, and talks into Obsidian/Markdown study notes with YAML frontmatter, mental models, verbatim quotes, and clickable `?t=` timestamps. | 1 (context-capped) | [`skills/youtube-video-to-notes/SKILL.md`](skills/youtube-video-to-notes/SKILL.md) |
+| **`youtube-repurpose`** | Turns one YouTube video into X threads, LinkedIn posts, newsletter drafts, SEO blog outlines, and 30-60s Shorts cut-lists grounded in exact quotes (plus optional comment hooks). | 1 (+1 optional) | [`skills/youtube-repurpose/SKILL.md`](skills/youtube-repurpose/SKILL.md) |
+| **`youtube-fact-check`** | Audits factual claims, stats, and benchmarks by cross-checking timestamped captions, viewer comment corrections, and live web sources. | 2 (transcript + comments) | [`skills/youtube-fact-check/SKILL.md`](skills/youtube-fact-check/SKILL.md) |
+
+Bundled shell helpers (pure `bash` + `curl`, zero `jq`/Python/Node): [`transcript.sh`](skills/youtube-transcript/scripts/transcript.sh) · [`comments.sh`](skills/youtube-transcript/scripts/comments.sh) · [`languages.sh`](skills/youtube-transcript/scripts/languages.sh) · [`account.sh`](skills/youtube-transcript/scripts/account.sh) · [`auth-setup.md`](skills/youtube-transcript/references/auth-setup.md)
+
+<details>
+<summary><strong>Install a single skill, Hermes Agent, or manual copy</strong></summary>
+
+```bash
+# Single skill only (each skill includes a self-contained curl fallback)
+npx skills add vsaranyuk/youtube-transcript-mcp --skill youtube-comment-mining
+
+# Hermes Agent
+hermes skills install skills-sh/vsaranyuk/youtube-transcript-mcp/skills/youtube-transcript
+
+# Manual copy into Claude Code / OpenClaw
+git clone https://github.com/vsaranyuk/youtube-transcript-mcp.git
+cp -r youtube-transcript-mcp/skills/* ~/.claude/skills/
+```
+
+</details>
 
 ---
 
@@ -51,7 +99,7 @@ Remote Streamable HTTP endpoint:
 https://subtextapi.com/mcp
 ```
 
-- **Claude.ai / Claude Desktop / Mobile & ChatGPT:** add `https://subtextapi.com/mcp` under **Settings → Connectors** and sign in via OAuth 2.1 (100 free starter credits on web sign-up, no credit card).
+- **Claude.ai / Claude Desktop / Mobile & ChatGPT:** add `https://subtextapi.com/mcp` under **Settings → Connectors** and sign in via OAuth 2.1 (25 free starter credits, no credit card).
 - **Cursor:** click **[Install in Cursor](https://cursor.com/en/install-mcp?name=subtext&config=eyJ1cmwiOiJodHRwczovL3N1YnRleHRhcGkuY29tL21jcCJ9)** above, or paste the URL into MCP settings.
 - **Claude Code (OAuth):**
   ```bash
@@ -67,9 +115,8 @@ https://subtextapi.com/mcp
 <details>
 <summary><strong>Connect with a static Bearer API key instead</strong></summary>
 
-Create a free API key at [subtextapi.com/account](https://subtextapi.com/account) (100 free credits) and export `SUBTEXT_API_KEY`.
+Create a free API key at [subtextapi.com/account](https://subtextapi.com/account) (25 free starter credits) and export `SUBTEXT_API_KEY`.
 
-**Claude Code CLI:**
 ```bash
 claude mcp add --transport http subtext https://subtextapi.com/mcp \
   --header "Authorization: Bearer $SUBTEXT_API_KEY"
@@ -82,51 +129,33 @@ claude mcp add --transport http subtext https://subtextapi.com/mcp \
 
 ---
 
-## Agent Skill (`SKILL.md` — no MCP required)
+## Available MCP Tools & Built-in MCP Prompts
 
-Install the portable [`agentskills.io`](https://agentskills.io) skill for **Claude Code, Cursor, Codex, OpenClaw, Hermes Agent**, and any skill-compatible coding agent. Uses plain `curl` and can create a free 25-credit API key right in chat via a 6-digit email code (no browser, no credit card):
-
-```bash
-npx skills add vsaranyuk/youtube-transcript-mcp
-```
-
-<details>
-<summary><strong>Other Agent Skill install commands (Hermes, Codex, Manual)</strong></summary>
-
-**Hermes Agent:**
-```bash
-hermes skills install skills-sh/vsaranyuk/youtube-transcript-mcp/skills/youtube-transcript
-```
-
-**Manual (`git clone`):**
-```bash
-git clone https://github.com/vsaranyuk/youtube-transcript-mcp.git
-cp -r youtube-transcript-mcp/skills/youtube-transcript ~/.claude/skills/
-```
-
-</details>
-
-Skill files: [`skills/youtube-transcript/SKILL.md`](skills/youtube-transcript/SKILL.md) · [`skills/youtube-transcript/references/auth-setup.md`](skills/youtube-transcript/references/auth-setup.md)
-
----
-
-## Available MCP Tools
+### 4 Lean MCP Tools
 
 | Tool | Cost | Description |
 | --- | --- | --- |
-| `get_transcript` | 1 credit | Fetch captions for any public YouTube URL or 11-char video ID in `text`, `md`, `srt`, `vtt`, or `json` (optional `lang`, `translate`, `timestamps`). Failed calls cost 0 credits. |
-| `get_comments` | 1 credit / page | Fetch public viewer comments and reply threads as `md`, `json`, `csv`, or `text` (`top`/`newest` sort, cursor pagination, substring filter; 2 credits with `include_replies=true`, 0 on disabled/errors). |
-| `list_languages` | Free | List available caption tracks, machine-translation targets, and video metadata (`title`, `author`, `default_language`) as JSON. |
+| `get_transcript` | 1 credit | Fetch captions for any public YouTube URL or 11-char video ID in `text`, `md`, `srt`, `vtt`, or `json` (with `lang`, `translate`, `timestamps`, `start`, `end`, `max_chars`). Failed calls cost 0 credits. |
+| `get_comments` | 1 credit / page | Fetch public viewer comments and reply threads as `md`, `json`, `csv`, or `text` (`top`/`newest`, cursor pagination, `search`, `max_chars`; 2 credits with `include_replies=true`, 0 on disabled/errors). |
+| `list_languages` | Free | List available caption tracks, translation targets, and video metadata (`title`, `author`, `default_language`) as JSON. |
 | `get_account` | Free | Check remaining credit balance, rate limit, and key status for connected credentials. |
+
+### 4 Built-in MCP Prompts (Slash Commands)
+
+Even without installing skills locally, connected MCP clients receive 4 built-in prompts (0 credits to list or open):
+- `comment_mining(video, goal, include_replies)` — VoC research over viewer comments and replies
+- `video_to_notes(video, style)` — Obsidian / study / executive notes with clickable `?t=` timestamps
+- `repurpose_video(video, format, with_comments)` — X threads, LinkedIn posts, newsletters, Shorts cut-lists
+- `fact_check_video(video)` — claim audit combining transcript, viewer corrections, and live web search
 
 ---
 
 ## Links & Machine-Readable Docs
 
+- **Guides:** [OpenClaw 5-Skill Pack](https://subtextapi.com/openclaw-youtube-transcript-skill) · [YouTube MCP Server](https://subtextapi.com/youtube-mcp-server) · [Claude Code Guide](https://subtextapi.com/youtube-transcript-claude-code)
 - **Free Web Tools (no sign-up):** [Transcript Generator](https://subtextapi.com) · [Comments Exporter](https://subtextapi.com/youtube-comments-exporter) · [Comment Finder](https://subtextapi.com/youtube-comment-finder)
-- **API & MCP Reference:** [subtextapi.com/api](https://subtextapi.com/api) · [Markdown (`/api.md`)](https://subtextapi.com/api.md)
-- **OpenAPI 3.1 Schema:** [subtextapi.com/api/openapi.json](https://subtextapi.com/api/openapi.json)
-- **`llms.txt`:** [subtextapi.com/llms.txt](https://subtextapi.com/llms.txt)
+- **API & MCP Reference:** [subtextapi.com/api](https://subtextapi.com/api) · [Markdown (`/api.md`)](https://subtextapi.com/api.md) · [OpenAPI 3.1](https://subtextapi.com/api/openapi.json)
+- **Agent Discovery:** [`/llms.txt`](https://subtextapi.com/llms.txt) · [`/.well-known/agent-skills/index.json`](https://subtextapi.com/.well-known/agent-skills/index.json) · [`/.well-known/x402`](https://subtextapi.com/.well-known/x402)
 - **Official MCP Registry:** `com.subtextapi/youtube-transcript` ([`server.json`](server.json))
 - **Glama Connector:** [glama.ai/mcp/connectors/com.subtextapi/youtube-transcript](https://glama.ai/mcp/connectors/com.subtextapi/youtube-transcript)
 

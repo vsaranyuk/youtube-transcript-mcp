@@ -1,12 +1,12 @@
 {
   "name": "youtube-transcript-mcp",
-  "version": "1.0.2",
-  "description": "Remote YouTube Transcript & Comments MCP server (Streamable HTTP + OAuth 2.1) and Agent Skill powered by Subtext.",
+  "version": "1.1.0",
+  "description": "Remote YouTube Transcript & Comments MCP server (Streamable HTTP + OAuth 2.1 + 4 built-in MCP prompts) and 5 Agent Skills powered by Subtext.",
   "author": {
     "name": "Subtext",
     "url": "https://subtextapi.com"
   },
-  "homepage": "https://subtextapi.com/api",
+  "homepage": "https://subtextapi.com/openclaw-youtube-transcript-skill",
   "repository": "https://github.com/vsaranyuk/youtube-transcript-mcp",
   "license": "MIT",
   "keywords": [
@@ -18,13 +18,14 @@
     "mcp",
     "streamable-http",
     "oauth",
-    "agent-skills"
+    "agent-skills",
+    "openclaw"
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Subtext \u2014 YouTube Transcripts & Comments",
-    "shortDescription": "Read public YouTube transcripts and viewer comments with replies (TXT, MD, CSV, SRT, JSON) without local setup or IP blocks.",
-    "longDescription": "Connect Claude, ChatGPT, Claude Code, Cursor, Codex, OpenClaw, or Hermes to public YouTube captions via Subtext's hosted Streamable HTTP MCP server (OAuth 2.1 or API key) or portable Agent Skill. Free starter credits (100 on web sign-up, 25 via agent email code, no credit card). Subtext is an independent tool not affiliated with YouTube or Google.",
+    "displayName": "Subtext — YouTube Transcripts & Comments",
+    "shortDescription": "Read public YouTube transcripts and viewer comments with replies (TXT, MD, CSV, SRT, JSON) — 4 lean MCP tools, 4 prompts, and 5 workflow skills.",
+    "longDescription": "Connect Claude, ChatGPT, Claude Code, Cursor, Codex, OpenClaw, or Hermes to public YouTube captions and viewer comments via Subtext's hosted Streamable HTTP MCP server (OAuth 2.1 or API key) or 5 portable Agent Skills with pure bash + curl helpers. Includes zero-key anonymous daily trial, 25 free starter credits (no credit card), and x402 USDC pay-per-call. Subtext is an independent tool not affiliated with YouTube or Google.",
     "developerName": "Subtext",
     "category": "Productivity",
     "capabilities": [
