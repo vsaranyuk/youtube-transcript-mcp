@@ -1,10 +1,19 @@
 #!/usr/bin/env bash
 # Shared helpers for Subtext Agent Skill scripts (pure bash + curl, no jq).
-# Security: key is sent ONLY to https://subtextapi.com and never printed.
+# Security: key is sent ONLY to https://subtextapi.com via a mode-600 curl config
+# file (never in process argv / ps) and never printed.
 
 set -euo pipefail
 
 SUBTEXT_API_BASE="https://subtextapi.com/api/v1"
+_SUBTEXT_TMP_FILES=()
+
+_subtext_cleanup() {
+  if [ "${#_SUBTEXT_TMP_FILES[@]}" -gt 0 ]; then
+    rm -f "${_SUBTEXT_TMP_FILES[@]}" 2>/dev/null || true
+  fi
+}
+trap _subtext_cleanup EXIT
 
 subtext_load_key() {
   if [ -n "${SUBTEXT_API_KEY:-}" ]; then
@@ -29,6 +38,17 @@ subtext_header_val() {
   ' "$file"
 }
 
+subtext_hash() {
+  local input="$1"
+  if command -v shasum >/dev/null 2>&1; then
+    printf '%s' "$input" | shasum -a 256 | awk '{print substr($1, 1, 32)}'
+  elif command -v sha256sum >/dev/null 2>&1; then
+    printf '%s' "$input" | sha256sum | awk '{print substr($1, 1, 32)}'
+  else
+    printf '%s' "$input" | cksum | awk '{printf "%s-%s", $1, $2}'
+  fi
+}
+
 # Run GET against $SUBTEXT_API_BASE/$1 with curl args in remaining params.
 # Prints raw response body on stdout; logs 1-line status/credit telemetry on stderr.
 subtext_get() {
@@ -45,18 +65,28 @@ subtext_get() {
     return 3
   fi
 
-  local hdr_file body_file
+  local old_umask hdr_file body_file cfg_file
+  old_umask="$(umask)"
+  umask 077
   hdr_file="$(mktemp "${TMPDIR:-/tmp}/subtext-hdr.XXXXXX")"
   body_file="$(mktemp "${TMPDIR:-/tmp}/subtext-body.XXXXXX")"
-  trap 'rm -f "${hdr_file:-}" "${body_file:-}"' RETURN
+  cfg_file="$(mktemp "${TMPDIR:-/tmp}/subtext-cfg.XXXXXX")"
+  umask "$old_umask"
+  _SUBTEXT_TMP_FILES+=("$hdr_file" "$body_file" "$cfg_file")
 
-  local curl_args=(-sS -G --max-time 60 -D "$hdr_file" -o "$body_file" -w "%{http_code}")
+  # -q must be first to ignore user ~/.curlrc. Pass Bearer token via mode-600 config, never argv.
+  local curl_args=(-q -sS -G --max-time 60 -D "$hdr_file" -o "$body_file" -w "%{http_code}")
   if [ -n "${SUBTEXT_API_KEY:-}" ]; then
-    curl_args+=(-H "Authorization: Bearer ${SUBTEXT_API_KEY}")
+    printf 'header = "Authorization: Bearer %s"\n' "${SUBTEXT_API_KEY}" > "$cfg_file"
+    curl_args+=(--config "$cfg_file")
   fi
 
-  local status
-  status="$(curl "${curl_args[@]}" "$@" "${SUBTEXT_API_BASE}/${endpoint}")"
+  local status="" rc=0
+  status="$(curl "${curl_args[@]}" "$@" "${SUBTEXT_API_BASE}/${endpoint}")" || rc=$?
+  if [ "$rc" -ne 0 ]; then
+    echo "subtext: request failed (curl exit ${rc})" >&2
+    return "$rc"
+  fi
 
   local charged remaining trial_rem replayed
   charged="$(subtext_header_val "$hdr_file" "x-credits-charged")"

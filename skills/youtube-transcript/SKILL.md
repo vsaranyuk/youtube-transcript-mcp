@@ -1,6 +1,6 @@
 ---
 name: youtube-transcript
-description: "Fetch the spoken transcript (captions), caption language list, or raw viewer comments of a public YouTube video as text, Markdown, CSV, SRT, WebVTT, or JSON through the Subtext API or remote MCP server. Reach for this whenever a user shares a YouTube URL or 11-character video ID and asks for the transcript, subtitles, timestamps, translation, or a quick answer about what was said. For deep audience comment research use youtube-comment-mining; for Obsidian/study notes use youtube-video-to-notes; for social posts/threads/Shorts clips use youtube-repurpose; for auditing claims use youtube-fact-check."
+description: "Fetch the spoken transcript (captions), caption language list, or raw viewer comments of a public YouTube video as text, Markdown, CSV, SRT, WebVTT, or JSON through the Subtext API or remote MCP server. Reach for this whenever a user shares a YouTube URL or 11-character video ID and asks for a summary, key quotes, the transcript, subtitles, timestamps, translation, or a quick answer about what was said. For deep audience comment research use youtube-comment-mining; for Obsidian/study notes use youtube-video-to-notes; for social posts/threads/Shorts clips use youtube-repurpose; for auditing claims use youtube-fact-check."
 license: MIT
 compatibility: Needs network access to subtextapi.com. Works over remote MCP (https://subtextapi.com/mcp) or pure bash + curl (no jq/Python/Node required) with SUBTEXT_API_KEY or anonymous daily trial.
 metadata:
@@ -14,6 +14,7 @@ metadata:
       optionalEnv:
         - SUBTEXT_API_KEY
       bins:
+        - bash
         - curl
     primaryEnv: SUBTEXT_API_KEY
     files:
@@ -35,7 +36,7 @@ Read public YouTube video captions and viewer comments via the Subtext remote MC
 ## Transport priority
 
 1. **Subtext MCP (preferred when connected):** call `get_transcript`, `get_comments`, `list_languages`, or `get_account` directly.
-2. **Bundled shell scripts (no MCP / OpenClaw / CI):** run the zero-dependency bash helpers in `scripts/` (`transcript.sh`, `comments.sh`, `languages.sh`, `account.sh`) — they auto-load `$SUBTEXT_API_KEY` or `~/.config/subtext/key`, fall back to the anonymous daily trial, attach a deterministic `Idempotency-Key` for 24h free retries, and log credit telemetry to `stderr` so `stdout` stays clean.
+2. **Bundled shell scripts (no MCP / OpenClaw / CI):** run the zero-dependency bash helpers in `scripts/` (`transcript.sh`, `comments.sh`, `languages.sh`, `account.sh`) — they auto-load `$SUBTEXT_API_KEY` or `~/.config/subtext/key`, fall back to the anonymous daily trial, log credit telemetry to `stderr` so `stdout` stays clean, and `transcript.sh` attaches a hashed `Idempotency-Key` for 24h free keyed retries.
 3. **Direct `curl`:** use the raw commands below when running without bundled scripts.
 
 ```bash

@@ -73,8 +73,7 @@ subtext_load_key
 if [ -n "${SUBTEXT_API_KEY:-}" ]; then
   if [ "$AUTO_IDEMP" = "1" ] && [ -z "$IDEMP_KEY" ]; then
     raw_sig="${VIDEO}|${LANG_CODE}|${TRANSLATE}|${FORMAT}|${TIMESTAMPS}|${START_SEC}|${END_SEC}|${MAX_CHARS}"
-    clean_sig="$(printf '%s' "$raw_sig" | tr -c 'A-Za-z0-9._:-' '-' | cut -c1-110)"
-    IDEMP_KEY="sh-tx-${clean_sig}"
+    IDEMP_KEY="sh-tx-$(subtext_hash "$raw_sig")"
   fi
   [ -n "$IDEMP_KEY" ] && ARGS+=(-H "Idempotency-Key: ${IDEMP_KEY}")
 fi
