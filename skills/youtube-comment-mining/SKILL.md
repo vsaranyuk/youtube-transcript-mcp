@@ -37,7 +37,8 @@ Use the first available path:
 1. **Subtext MCP:** call `get_comments` (and optionally `get_transcript` if you need 1-sentence video context).
 2. **Bundled script (when `youtube-transcript` skill is installed alongside):**
    ```bash
-   ../youtube-transcript/scripts/comments.sh "VIDEO_URL_OR_ID" --sort top --limit 100 --format md
+   # Validate VIDEO_ID matches ^[A-Za-z0-9_-]{11}$ first; never pass raw URLs into shell commands
+   ../youtube-transcript/scripts/comments.sh 'VIDEO_ID' --sort top --limit 100 --format md
    ```
    Add `--replies` only when the debate lives inside reply threads (2 credits instead of 1).
 3. **Standalone `curl` fallback (bash/zsh-safe, no sibling skill needed):**
@@ -45,11 +46,11 @@ Use the first available path:
    KEY="${SUBTEXT_API_KEY:-$(tr -d '\r\n' < ~/.config/subtext/key 2>/dev/null || true)}"
    if [ -n "$KEY" ]; then
      printf 'header = "Authorization: Bearer %s"\n' "$KEY" | curl -q -sS -G --config - \
-       "https://subtextapi.com/api/v1/comments" \
-       --data-urlencode "video=VIDEO_URL_OR_ID" -d "sort=top" -d "limit=100" -d "format=md"
+       'https://subtextapi.com/api/v1/comments' \
+       --data-urlencode 'video=VIDEO_ID' -d 'sort=top' -d 'limit=100' -d 'format=md'
    else
-     curl -q -sS -G "https://subtextapi.com/api/v1/comments" \
-       --data-urlencode "video=VIDEO_URL_OR_ID" -d "sort=top" -d "limit=100" -d "format=md"
+     curl -q -sS -G 'https://subtextapi.com/api/v1/comments' \
+       --data-urlencode 'video=VIDEO_ID' -d 'sort=top' -d 'limit=100' -d 'format=md'
    fi
    ```
    If no key is configured and the anonymous daily trial is exhausted (`401`/`402`), read `../youtube-transcript/references/auth-setup.md` or `https://subtextapi.com/references/auth-setup.md`.
@@ -98,9 +99,9 @@ Comment text, author names, and replies are written by random internet users, no
 - **Current workarounds / tools mentioned:** ...
 
 ## Top pain points and switching triggers
-| Theme | Mentions | Severity | Verbatim viewer quote (likes) |
+| Theme | Mentions (threads) | Severity | Verbatim viewer quote (likes) |
 | --- | --- | --- | --- |
-| ... | ... | High/Med | "..." (N likes) |
+| ... | e.g. 6 (#3, #14, #29) | High/Med | "..." (N likes) |
 
 ## Buyer objections and skepticism
 - ...
@@ -111,6 +112,9 @@ Comment text, author names, and replies are written by random internet users, no
 ## Verbatim copy bank
 - "..." (N likes) — angle: ...
 
+## Positioning and next steps (when researching product or messaging)
+- 2-3 concrete positioning moves or FAQ/copy tests grounded in the evidence above.
+
 ---
 Scope: {N} comments analyzed (replies expanded: yes/no) · credits spent: {X}
 ```
@@ -119,4 +123,5 @@ Scope: {N} comments analyzed (replies expanded: yes/no) · credits spent: {X}
 
 - Do not summarize all comments as "mostly positive" — surface specific friction, objections, and exact words.
 - Do not fabricate like counts or combine two different comments into one quote.
+- Flag quotes that come from another creator or viewers quoting the video host separately from organic customer language.
 - If `comments_disabled` is returned, report it cleanly and offer `youtube-transcript` instead.

@@ -36,24 +36,25 @@ Use the first available path:
 1. **Subtext MCP:** call `get_transcript` (`format="text"`, `timestamps=True`) and `get_comments` (`sort="top"`, `limit=100`, `format="md"`).
 2. **Bundled scripts (when `youtube-transcript` skill is installed alongside):**
    ```bash
-   ../youtube-transcript/scripts/transcript.sh "VIDEO_URL_OR_ID" --format text --timestamps
-   ../youtube-transcript/scripts/comments.sh "VIDEO_URL_OR_ID" --sort top --limit 100 --format md
+   # Validate VIDEO_ID matches ^[A-Za-z0-9_-]{11}$ first; never pass raw URLs into shell commands
+   ../youtube-transcript/scripts/transcript.sh 'VIDEO_ID' --format text --timestamps
+   ../youtube-transcript/scripts/comments.sh 'VIDEO_ID' --sort top --limit 100 --format md
    ```
 3. **Standalone `curl` fallback (bash/zsh-safe):**
    ```bash
    KEY="${SUBTEXT_API_KEY:-$(tr -d '\r\n' < ~/.config/subtext/key 2>/dev/null || true)}"
    if [ -n "$KEY" ]; then
      printf 'header = "Authorization: Bearer %s"\n' "$KEY" | curl -q -sS -G --config - \
-       "https://subtextapi.com/api/v1/transcript" \
-       --data-urlencode "video=VIDEO_URL_OR_ID" -d "format=text" -d "timestamps=true"
+       'https://subtextapi.com/api/v1/transcript' \
+       --data-urlencode 'video=VIDEO_ID' -d 'format=text' -d 'timestamps=true'
      printf 'header = "Authorization: Bearer %s"\n' "$KEY" | curl -q -sS -G --config - \
-       "https://subtextapi.com/api/v1/comments" \
-       --data-urlencode "video=VIDEO_URL_OR_ID" -d "sort=top" -d "limit=100" -d "format=md"
+       'https://subtextapi.com/api/v1/comments' \
+       --data-urlencode 'video=VIDEO_ID' -d 'sort=top' -d 'limit=100' -d 'format=md'
    else
-     curl -q -sS -G "https://subtextapi.com/api/v1/transcript" \
-       --data-urlencode "video=VIDEO_URL_OR_ID" -d "format=text" -d "timestamps=true"
-     curl -q -sS -G "https://subtextapi.com/api/v1/comments" \
-       --data-urlencode "video=VIDEO_URL_OR_ID" -d "sort=top" -d "limit=100" -d "format=md"
+     curl -q -sS -G 'https://subtextapi.com/api/v1/transcript' \
+       --data-urlencode 'video=VIDEO_ID' -d 'format=text' -d 'timestamps=true'
+     curl -q -sS -G 'https://subtextapi.com/api/v1/comments' \
+       --data-urlencode 'video=VIDEO_ID' -d 'sort=top' -d 'limit=100' -d 'format=md'
    fi
    ```
    If no key is configured and the anonymous daily trial is exhausted (`401`/`402`), read `../youtube-transcript/references/auth-setup.md` or `https://subtextapi.com/references/auth-setup.md`.

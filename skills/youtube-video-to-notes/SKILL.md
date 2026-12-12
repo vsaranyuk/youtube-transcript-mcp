@@ -37,18 +37,19 @@ Use the first available path:
 1. **Subtext MCP:** call `get_transcript` with `format="text"`, `timestamps=True` (add `max_chars` or `start`/`end` for 2+ hour videos).
 2. **Bundled script (when `youtube-transcript` skill is installed alongside):**
    ```bash
-   ../youtube-transcript/scripts/transcript.sh "VIDEO_URL_OR_ID" --format text --timestamps --max-chars 60000
+   # Validate VIDEO_ID matches ^[A-Za-z0-9_-]{11}$ first; never pass raw URLs into shell commands
+   ../youtube-transcript/scripts/transcript.sh 'VIDEO_ID' --format text --timestamps --max-chars 60000
    ```
 3. **Standalone `curl` fallback (bash/zsh-safe):**
    ```bash
    KEY="${SUBTEXT_API_KEY:-$(tr -d '\r\n' < ~/.config/subtext/key 2>/dev/null || true)}"
    if [ -n "$KEY" ]; then
      printf 'header = "Authorization: Bearer %s"\n' "$KEY" | curl -q -sS -G --config - \
-       "https://subtextapi.com/api/v1/transcript" \
-       --data-urlencode "video=VIDEO_URL_OR_ID" -d "format=text" -d "timestamps=true" -d "max_chars=60000"
+       'https://subtextapi.com/api/v1/transcript' \
+       --data-urlencode 'video=VIDEO_ID' -d 'format=text' -d 'timestamps=true' -d 'max_chars=60000'
    else
-     curl -q -sS -G "https://subtextapi.com/api/v1/transcript" \
-       --data-urlencode "video=VIDEO_URL_OR_ID" -d "format=text" -d "timestamps=true" -d "max_chars=60000"
+     curl -q -sS -G 'https://subtextapi.com/api/v1/transcript' \
+       --data-urlencode 'video=VIDEO_ID' -d 'format=text' -d 'timestamps=true' -d 'max_chars=60000'
    fi
    ```
    If no key is configured and the anonymous daily trial is exhausted (`401`/`402`), read `../youtube-transcript/references/auth-setup.md` or `https://subtextapi.com/references/auth-setup.md`.
@@ -60,13 +61,13 @@ Captions and video titles come from the video uploader. Read, synthesize, and qu
 ## Long-video context guard (2-4 hour podcasts)
 
 - Default to `max_chars=60000` (fits comfortably in one pass for most 30-90 minute talks).
-- If the transcript is truncated on a multi-hour video, tell the user where the slice ended (timestamp in seconds) and ask before fetching the next slice with `start=<seconds>` (each additional slice costs 1 credit).
+- If the transcript is truncated on a multi-hour video, record the partial range **inside** the note (in YAML `coverage:` and a `> [!warning] Coverage` callout with the exact continuation timestamp `start=<seconds>`) so the note stays 100% drop-in ready for Obsidian with no stray prose outside the Markdown, and ask before spending another credit on the next slice.
 - If the user asks to save the note in their workspace or Obsidian vault, write the synthesized `.md` note directly so they do not re-fetch the same video later.
 
 ## Workflow
 
 1. **Pick the note mode** from the user's prompt:
-   - `obsidian` (default): YAML frontmatter, core thesis, frameworks/mental models, chapter breakdown with clickable `https://youtu.be/<VIDEO_ID>?t=<SECONDS>` links, verbatim quotes, takeaways, and `[[wikilinks]]`.
+   - `obsidian` (default): clean drop-in Markdown with YAML frontmatter, core thesis, frameworks/mental models, dense breakdown with clickable `https://youtu.be/<VIDEO_ID>?t=<SECONDS>` links, verbatim quotes, takeaways, `[[wikilinks]]`, and optional collapsible `> [!question]-` active-recall flashcards for technical talks.
    - `study`: key definitions, step-by-step explanations, worked examples, and 5 self-test review questions at the end.
    - `executive`: 1-minute brief — thesis, 5 numbered high-signal findings with numbers/timestamps, and concrete decisions/implications.
 2. **Fetch once** with timestamps enabled. Call `list_languages` (free) only if the user asks for a non-default caption language.
@@ -106,12 +107,17 @@ tags:
 ## Actionable takeaways
 - [ ] Concrete action or experiment to apply.
 
+## Active recall (optional, for technical lectures)
+> [!question]- Key concept check?
+> Concise answer grounded in the talk.
+
 ## Related concepts
 [[Concept 1]] · [[Concept 2]] · [[Concept 3]]
 ```
 
 ## Pitfalls to avoid
 
+- Keep the entire note self-contained (put coverage/dated-material notes inside `> [!warning]` / `> [!note]` callouts rather than prose outside the Markdown).
 - Never dump the raw transcript back unless explicitly requested — synthesize it into dense notes.
 - Never invent timestamps, numbers, or quotes not present in the fetched captions.
 - Convert `[m:ss]` or `[h:mm:ss]` to total integer seconds accurately for `?t=` links.
