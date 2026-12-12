@@ -35,4 +35,4 @@ curl -sS "https://subtextapi.com/api/v1/signup/verify" -H "Content-Type: applica
 
 The answer is `201` with `api_key` and `credits_remaining`. Write the answer to a user-only file (`umask 077`, e.g. `~/.config/subtext/key`), move `api_key` into `SUBTEXT_API_KEY` in the runtime's secret store or shell profile loader, then delete any temporary response file. Never print the key. Tell the user how many credits the account has.
 
-If the email already has an account, the owner still receives a 6-digit code with a security warning and verifying it mints a new API key on their existing balance (no extra starter credits). If they already have 5 active keys, `/verify` returns `409 key_limit_reached` with `account_url` so they can revoke one first.
+If the email already has an account, the owner still receives a 6-digit code with a security warning and verifying it mints a new API key on their existing balance (no extra starter credits). If they already have 20 active keys, `/verify` returns `409 key_limit_reached` with `account_url` so they can revoke one first.
