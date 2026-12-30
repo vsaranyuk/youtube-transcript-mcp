@@ -1,8 +1,8 @@
 <!-- mcp-name: com.subtextapi/youtube-transcript -->
 
-# Subtext — Remote YouTube Transcript & Comments MCP Server + 5 Agent Skills
+# Subtext: remote MCP server for YouTube, TikTok, Instagram and X transcripts + 5 Agent Skills
 
-**Let your AI agent read public YouTube transcripts and viewer comments with replies — over one hosted Streamable HTTP MCP URL (OAuth 2.1, zero local code execution) or 5 portable Agent Skills.**
+**Let your AI agent read what is said in public YouTube, TikTok, Instagram and X videos, plus YouTube comments with replies. Connect one hosted MCP URL (Streamable HTTP, OAuth 2.1) or install 5 Agent Skills for YouTube.**
 
 [![Install in Cursor](https://img.shields.io/badge/Cursor-Install_MCP-000000?style=for-the-badge&logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=subtext&config=eyJ1cmwiOiJodHRwczovL3N1YnRleHRhcGkuY29tL21jcCJ9)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22subtext%22%2C%22url%22%3A%22https%3A%2F%2Fsubtextapi.com%2Fmcp%22%7D)
@@ -39,10 +39,10 @@ Agent: -> get_transcript(video="arj7oStGLkU", format="text", timestamps=true)
 | --- | --- | --- | --- |
 | **Security & supply chain** | Hosted HTTP MCP (0 local code execution) or inspectable `bash` + `curl` scripts (no `jq`/npm/pip) | Runs third-party local packages (`npx`/`uvx`/`ffmpeg`) on your machine | Google Cloud project + OAuth app |
 | **Cloud / VPS IPs** | Works reliably from AWS, Vercel, Hetzner, Docker | Frequently hits `RequestBlocked` / `IpBlocked` / bot checks | Does not serve third-party captions |
-| **Context-window hygiene** | 4 lean MCP tools + `start`/`end` time slicing + `max_chars` cap | Bloated schemas or broken long-video pagination | N/A |
+| **Context-window hygiene** | 13 MCP tools + `start`/`end` time slicing + `max_chars` cap | Bloated schemas or broken long-video pagination | N/A |
 | **Viewer comments & replies** | Built-in (`get_comments` + `youtube-comment-mining` skill) | Rarely included | Strict quota limits |
 | **Auto-dubbed videos** | Picks original audio track by default | Often returns wrong auto-dubbed track | N/A |
-| **Zero-friction test** | Anonymous daily trial + 25 free starter credits (no card) + x402 USDC | Local install required | Quota setup required |
+| **Zero-friction test** | Anonymous daily trial + 50 free credits on browser sign-up (no card) + x402 USDC | Local install required | Quota setup required |
 
 ---
 
@@ -99,7 +99,7 @@ Remote Streamable HTTP endpoint:
 https://subtextapi.com/mcp
 ```
 
-- **Claude.ai / Claude Desktop / Mobile & ChatGPT:** add `https://subtextapi.com/mcp` under **Settings → Connectors** and sign in via OAuth 2.1 (25 free starter credits, no credit card).
+- **Claude.ai / Claude Desktop / Mobile & ChatGPT:** add `https://subtextapi.com/mcp` under **Settings → Connectors** and sign in via OAuth 2.1 (50 free credits on browser sign-up, no credit card).
 - **Cursor:** click **[Install in Cursor](https://cursor.com/en/install-mcp?name=subtext&config=eyJ1cmwiOiJodHRwczovL3N1YnRleHRhcGkuY29tL21jcCJ9)** above, or paste the URL into MCP settings.
 - **Claude Code (OAuth):**
   ```bash
@@ -115,7 +115,7 @@ https://subtextapi.com/mcp
 <details>
 <summary><strong>Connect with a static Bearer API key instead</strong></summary>
 
-Create a free API key at [subtextapi.com/account](https://subtextapi.com/account) (25 free starter credits) and export `SUBTEXT_API_KEY`.
+Create a free API key at [subtextapi.com/account](https://subtextapi.com/account) (50 free credits on browser sign-up) and export `SUBTEXT_API_KEY`.
 
 ```bash
 claude mcp add --transport http subtext https://subtextapi.com/mcp \
@@ -131,14 +131,25 @@ claude mcp add --transport http subtext https://subtextapi.com/mcp \
 
 ## Available MCP Tools & Built-in MCP Prompts
 
-### 4 Lean MCP Tools
+### 13 MCP Tools
 
 | Tool | Cost | Description |
 | --- | --- | --- |
 | `get_transcript` | 1 credit | Fetch captions for any public YouTube URL or 11-char video ID in `text`, `md`, `srt`, `vtt`, or `json` (with `lang`, `translate`, `timestamps`, `start`, `end`, `max_chars`). Failed calls cost 0 credits. |
 | `get_comments` | 1 credit / page | Fetch public viewer comments and reply threads as `md`, `json`, `csv`, or `text` (`top`/`newest`, cursor pagination, `search`, `max_chars`; 2 credits with `include_replies=true`, 0 on disabled/errors). |
 | `list_languages` | Free | List available caption tracks, translation targets, and video metadata (`title`, `author`, `default_language`) as JSON. |
-| `get_account` | Free | Check remaining credit balance, rate limit, and key status for connected credentials. |
+| `get_account` | Free | Check the credit balance, plan and rate limit, plus the spending limit of a capped API key. |
+| `get_social_transcript` | from 2 universal credits | Transcribe a public TikTok, Instagram or X video, or translate its speech to English. Captions cost 2 credits; AI transcription costs 2 plus 1 for each started minute. Set `max_credits` to cap a call. |
+| `get_video_metadata` | 1 credit | Title, description, channel, duration, views, tags, chapters and caption tracks of a YouTube video. |
+| `search_youtube` | 1 credit / page | Search YouTube videos, channels or playlists. |
+| `get_playlist_videos` | 1 credit / page | List the videos of a playlist. |
+| `list_channel_videos` | 1 credit / page | List a channel's videos, Shorts or streams. |
+| `get_channel_latest` | Free | About 15 latest uploads of a channel. |
+| `resolve_channel` | Free | Turn an @handle or URL into a channel ID. |
+| `batch_transcripts` | 1 credit / transcript | Start a job for up to 50 YouTube videos, a playlist or a channel. |
+| `get_job_status` | Free | Read the progress and results of a batch job. |
+
+TikTok, Instagram and X need universal credits, which the YouTube-only Starter plan does not include. See [pricing](https://subtextapi.com/pricing).
 
 ### 4 Built-in MCP Prompts (Slash Commands)
 
@@ -152,7 +163,7 @@ Even without installing skills locally, connected MCP clients receive 4 built-in
 
 ## Links & Machine-Readable Docs
 
-- **Guides:** [OpenClaw 5-Skill Pack](https://subtextapi.com/openclaw-youtube-transcript-skill) · [YouTube MCP Server](https://subtextapi.com/youtube-mcp-server) · [Claude Code Guide](https://subtextapi.com/youtube-transcript-claude-code)
+- **Guides:** [Social media MCP server](https://subtextapi.com/social-media-mcp-server) · [OpenClaw 5-Skill Pack](https://subtextapi.com/openclaw-youtube-transcript-skill) · [YouTube MCP Server](https://subtextapi.com/youtube-mcp-server) · [Claude Code Guide](https://subtextapi.com/youtube-transcript-claude-code)
 - **Free Web Tools (no sign-up):** [Transcript Generator](https://subtextapi.com) · [Comments Exporter](https://subtextapi.com/youtube-comments-exporter) · [Comment Finder](https://subtextapi.com/youtube-comment-finder)
 - **API & MCP Reference:** [subtextapi.com/api](https://subtextapi.com/api) · [Markdown (`/api.md`)](https://subtextapi.com/api.md) · [OpenAPI 3.1](https://subtextapi.com/api/openapi.json)
 - **Agent Discovery:** [`/llms.txt`](https://subtextapi.com/llms.txt) · [`/.well-known/agent-skills/index.json`](https://subtextapi.com/.well-known/agent-skills/index.json) · [`/.well-known/x402`](https://subtextapi.com/.well-known/x402)

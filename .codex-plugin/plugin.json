@@ -1,7 +1,7 @@
 {
   "name": "youtube-transcript-mcp",
-  "version": "1.1.0",
-  "description": "Remote YouTube Transcript & Comments MCP server (Streamable HTTP + OAuth 2.1 + 4 built-in MCP prompts) and 5 Agent Skills powered by Subtext.",
+  "version": "1.2.0",
+  "description": "Remote MCP server for YouTube, TikTok, Instagram and X transcripts and YouTube comments (Streamable HTTP, OAuth 2.1), plus 5 Agent Skills for YouTube.",
   "author": {
     "name": "Subtext",
     "url": "https://subtextapi.com"
@@ -13,6 +13,9 @@
     "youtube",
     "transcript",
     "comments",
+    "tiktok",
+    "instagram",
+    "twitter",
     "captions",
     "subtitles",
     "mcp",
@@ -23,9 +26,9 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Subtext — YouTube Transcripts & Comments",
-    "shortDescription": "Read public YouTube transcripts and viewer comments with replies (TXT, MD, CSV, SRT, JSON) — 4 lean MCP tools, 4 prompts, and 5 workflow skills.",
-    "longDescription": "Connect Claude, ChatGPT, Claude Code, Cursor, Codex, OpenClaw, or Hermes to public YouTube captions and viewer comments via Subtext's hosted Streamable HTTP MCP server (OAuth 2.1 or API key) or 5 portable Agent Skills with pure bash + curl helpers. Includes zero-key anonymous daily trial, 25 free starter credits (no credit card), and x402 USDC pay-per-call. Subtext is an independent tool not affiliated with YouTube or Google.",
+    "displayName": "Subtext: Video Transcripts & Comments",
+    "shortDescription": "Read YouTube, TikTok, Instagram and X transcripts and YouTube comments with 13 MCP tools, 4 prompts and 5 YouTube skills.",
+    "longDescription": "Connect Claude, ChatGPT, Claude Code, Cursor, Codex, OpenClaw, or Hermes to public YouTube, TikTok, Instagram and X transcripts and YouTube comments via Subtext's hosted Streamable HTTP MCP server (OAuth 2.1 or API key) or 5 portable Agent Skills with pure bash + curl helpers. Includes zero-key anonymous daily trial, 50 free credits on browser sign-up (no credit card), and x402 USDC pay-per-call. Subtext is an independent tool not affiliated with YouTube, Google, TikTok, Instagram or X.",
     "developerName": "Subtext",
     "category": "Productivity",
     "capabilities": [
