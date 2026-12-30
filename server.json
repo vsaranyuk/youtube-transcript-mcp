@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.subtextapi/youtube-transcript",
-  "title": "Subtext: YouTube transcripts and comments",
-  "description": "Fetch YouTube transcripts and comments with replies (TXT, MD, CSV, SRT, JSON) via OAuth or API key.",
-  "version": "1.0.2",
+  "title": "Subtext: video transcripts and comments",
+  "description": "Transcripts from YouTube, TikTok, Instagram and X, plus YouTube comments and search.",
+  "version": "1.1.0",
   "websiteUrl": "https://subtextapi.com/api",
   "repository": {
     "url": "https://github.com/vsaranyuk/youtube-transcript-mcp",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional Bearer API key for clients without OAuth 2.1. Create a free key (25 credits) at https://subtextapi.com/account",
+          "description": "Optional Bearer API key for clients without OAuth 2.1. Create a free key (50 credits) at https://subtextapi.com/account",
           "isRequired": false,
           "isSecret": true,
           "value": "Bearer {api_key}",

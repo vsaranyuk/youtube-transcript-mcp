@@ -1,7 +1,7 @@
 {
   "name": "youtube-transcript-mcp",
-  "version": "1.1.0",
-  "description": "Remote YouTube Transcript & Comments MCP server (Streamable HTTP + OAuth 2.1 + 4 built-in MCP prompts) and 5 Agent Skills powered by Subtext.",
+  "version": "1.2.0",
+  "description": "Remote MCP server for YouTube, TikTok, Instagram and X transcripts and YouTube comments (Streamable HTTP, OAuth 2.1), plus 5 Agent Skills for YouTube.",
   "author": {
     "name": "Subtext",
     "url": "https://subtextapi.com"
@@ -13,6 +13,9 @@
     "youtube",
     "transcript",
     "comments",
+    "tiktok",
+    "instagram",
+    "twitter",
     "captions",
     "subtitles",
     "mcp",
